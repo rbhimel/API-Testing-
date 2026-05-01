@@ -1,0 +1,602 @@
+{
+  "info": {
+    "_postman_id": "6d379add-76b6-49bc-af61-4e3caf7bdebc",
+    "name": "Testing_API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "53755519",
+    "_collection_link": "https://go.postman.co/collection/53755519-6d379add-76b6-49bc-af61-4e3caf7bdebc?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "GetBookingIds",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//Assertion for the statas code\r",
+              "    pm.test(\"Varify the Status code is 200\", function () {pm.expect(pm.response.code).to.eql(200)});\r",
+              "//Assertion for the response time \r",
+              "pm.test(\"Varify the response time is less than 200000ms\", function () {pm.expect(pm.response.responseTime).to.be.below(200000)});\r",
+              "//Assertion for the response file size \r",
+              "pm.test(\"Varify the response file size is less than 1000000 bytes\", function () {pm.expect(pm.response.responseSize).to.be.below(1000000)});\r",
+              "\r",
+              "//Assertion for the json data formet\r",
+              "pm.test(\"Varify the response is in JSON format\", function () {pm.response.to.be.json});\r",
+              "\r",
+              "\r",
+              "\r",
+              "\r",
+              "//Assertion for the Varify the booking id is 70\r",
+              "var responseBody = pm.response.json();\r",
+              "\r",
+              "pm.test(\"Verify that booking id 70 exists\", function () {\r",
+              "    var exists = responseBody.some(function (item) {\r",
+              "        return String(item.bookingid) === \"70\";\r",
+              "    });\r",
+              "\r",
+              "    pm.expect(exists).to.be.true;\r",
+              "});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/booking",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CreateBooking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var responseBody = pm.response.json();\r",
+              "pm.environment.set(\"id\",responseBody.bookingid);\r",
+              "\r",
+              "\r",
+              "//Assertion for the statas code\r",
+              "    pm.test(\"Varify the Status code is 200\", function () {pm.expect(pm.response.code).to.eql(200)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the response time \r",
+              "pm.test(\"Varify the response time is less than 200000ms\", function () {pm.expect(pm.response.responseTime).to.be.below(200000)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the response file size \r",
+              "pm.test(\"Varify the response file size is less than 1000000 bytes\", function () {pm.expect(pm.response.responseSize).to.be.below(1000000)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the json data formet\r",
+              "pm.test(\"Varify the response is in JSON format\", function () {pm.response.to.be.json});\r",
+              "\r",
+              "\r",
+              "//Assertion for the first name \r",
+              "pm.test(\"Varify the first name is correct\", function () {pm.expect(pm.environment.get(\"fName\")).to.eql(responseBody.booking.firstname)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the last name \r",
+              "pm.test(\"Varify the last name is correct\", function () {pm.expect(pm.environment.get(\"lName\")).to.eql(responseBody.booking.lastname)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the total price \r",
+              "pm.test(\"Varify the total price is correct\", function () {pm.expect(pm.environment.get(\"totalPrice\")).to.eql(responseBody.booking.totalprice)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the checkin date \r",
+              "pm.test(\"Varify the checkin date is correct\", function () {pm.expect(pm.environment.get(\"checkin\")).to.eql(responseBody.booking.bookingdates.checkin)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the checkout date \r",
+              "pm.test(\"Varify the checkout date is correct\", function () {pm.expect(pm.environment.get(\"checkout\")).to.eql(responseBody.booking.bookingdates.checkout)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the deposit paid status \r",
+              "pm.test(\"Varify the deposit paid status is correct\", function () {pm.expect(pm.environment.get(\"depositPaid\")).to.eql(responseBody.booking.depositpaid)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the additional needs \r",
+              "pm.test(\"Varify the additional needs is correct\", function () {pm.expect(pm.environment.get(\"additionalNeeds\")).to.eql(responseBody.booking.additionalneeds)});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// For genarete first name\r",
+              "var firstName = pm.variables.replaceIn(\"{{$randomFirstName}}\") ;\r",
+              "console.log(firstName)\r",
+              "pm.environment.set(\"fName\", firstName);\r",
+              "\r",
+              "\r",
+              "//For genarete lastName\r",
+              "var lastName = pm.variables.replaceIn(\"{{$randomLastName}}\") ;\r",
+              "console.log(firstName)\r",
+              "pm.environment.set(\"lName\", lastName);\r",
+              "\r",
+              "\r",
+              "//For genarete total price\r",
+              "const totalPrice = Math.floor(Math.random() * (999 - 100 + 1)) + 100;\r",
+              "console.log('Total Price:', totalPrice);\r",
+              "pm.environment.set(\"totalPrice\", totalPrice);\r",
+              "\r",
+              "\r",
+              "//For generete depositepaid \r",
+              "const depositPaid = Math.random() < 0.5; // 50% chance true, 50% chance false\r",
+              "console.log('Deposit Paid:', depositPaid);\r",
+              "pm.environment.set(\"depositPaid\", depositPaid);\r",
+              "\r",
+              "\r",
+              "// For genarete checkin data\r",
+              "const moment = require('moment');\r",
+              "const checkinData = moment().format('YYYY-MM-DD');\r",
+              "console.log(checkinData);\r",
+              "pm.environment.set(\"checkin\", checkinData);\r",
+              "\r",
+              "\r",
+              "\r",
+              "//For genarete checkout date\r",
+              "const checkoutData = moment().add(1, 'days').format('YYYY-MM-DD');\r",
+              "console.log('Check-out Date:', checkoutData);\r",
+              "pm.environment.set(\"checkout\", checkoutData);\r",
+              "\r",
+              "\r",
+              "//For generate additional needs\r",
+              "const additionalNeedsList = [\r",
+              "    \"Breakfast\",\r",
+              "    \"Lunch\", \r",
+              "    \"Dinner\",\r",
+              "    \"No Need\",\r",
+              "    \"Breakfast & Lunch\",\r",
+              "    \"Breakfast & Dinner\",\r",
+              "    \"All Meals (Breakfast, Lunch & Dinner)\",\r",
+              "    \"Pillow\",\r",
+              "    \"Extra Pillow\",\r",
+              "    \"Pillow & Blanket\"\r",
+              "];\r",
+              "\r",
+              "const additionalNeeds = additionalNeedsList[Math.floor(Math.random() * additionalNeedsList.length)];\r",
+              "console.log('Additional Needs:', additionalNeeds);\r",
+              "pm.environment.set(\"additionalNeeds\", additionalNeeds);\r",
+              "\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstname\" : \"{{fName}}\",\r\n    \"lastname\" : \"{{lName}}\",\r\n    \"totalprice\" : {{totalPrice}},\r\n    \"depositpaid\" : {{depositPaid}},\r\n    \"bookingdates\" : {\r\n        \"checkin\" : \"{{checkin}}\",\r\n        \"checkout\" : \"{{checkout}}\"\r\n    },\r\n    \"additionalneeds\" : \"{{additionalNeeds}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/booking",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "booking"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "GetBooking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//Assertion for the statas code",
+              "    pm.test(\"Varify the Status code is 200\", function () {pm.expect(pm.response.code).to.eql(200)});",
+              "",
+              "",
+              "//Assertion for the response time ",
+              "pm.test(\"Varify the response time is less than 200000ms\", function () {pm.expect(pm.response.responseTime).to.be.below(200000)});",
+              "",
+              "",
+              "//Assertion for the response file size ",
+              "pm.test(\"Varify the response file size is less than 1000000 bytes\", function () {pm.expect(pm.response.responseSize).to.be.below(1000000)});",
+              "",
+              "//Assertion for the json data formet",
+              "pm.test(\"Varify the response is in JSON format\", function () {pm.response.to.be.json});",
+              "",
+              "",
+              "//Assertion for the first name ",
+              "var responseBody = pm.response.json();",
+              "pm.test(\"Varify the first name is correct\", function () {pm.expect(pm.environment.get(\"fName\")).to.eql(responseBody.firstname)});",
+              "",
+              "",
+              "//Assertion for the last name ",
+              "pm.test(\"Varify the last name is correct\", function () {pm.expect(pm.environment.get(\"lName\")).to.eql(responseBody.lastname)});",
+              "",
+              "",
+              "//Assertion for the total price ",
+              "pm.test(\"Varify the total price is correct\", function () {pm.expect(pm.environment.get(\"totalPrice\")).to.eql(responseBody.totalprice)});",
+              "",
+              "",
+              "//Assertion for the checkin date ",
+              "pm.test(\"Varify the checkin date is correct\", function () {pm.expect(pm.environment.get(\"checkin\")).to.eql(responseBody.bookingdates.checkin)});",
+              "",
+              "",
+              "//Assertion for the checkout date ",
+              "pm.test(\"Varify the checkout date is correct\", function () {pm.expect(pm.environment.get(\"checkout\")).to.eql(responseBody.bookingdates.checkout)});",
+              "",
+              "",
+              "//Assertion for the deposit paid status ",
+              "pm.test(\"Varify the deposit paid status is correct\", function () {pm.expect(pm.environment.get(\"depositPaid\")).to.eql(responseBody.depositpaid)});",
+              "",
+              "",
+              "//Assertion for the additional needs ",
+              "pm.test(\"Varify the additional needs is correct\", function () {pm.expect(pm.environment.get(\"additionalNeeds\")).to.eql(responseBody.additionalneeds)});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/booking/{{id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "booking",
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "CreateToken",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var responseBody = pm.response.json();\r",
+              "pm.environment.set(\"token\",responseBody.token);\r",
+              "\r",
+              "//Assertion for the statas code\r",
+              "    pm.test(\"Varify the Status code is 200\", function () {pm.expect(pm.response.code).to.eql(200)});\r",
+              "//Assertion for the response time \r",
+              "pm.test(\"Varify the response time is less than 200000ms\", function () {pm.expect(pm.response.responseTime).to.be.below(200000)});\r",
+              "//Assertion for the response file size \r",
+              "pm.test(\"Varify the response file size is less than 1000000 bytes\", function () {pm.expect(pm.response.responseSize).to.be.below(1000000)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the json data formet\r",
+              "pm.test(\"Varify the response is in JSON format\", function () {pm.response.to.be.json});\r",
+              "\r",
+              "//Assertion for the token is not empty\r",
+              "pm.test(\"Varify the token is not empty\", function () {pm.expect(responseBody.token).to.not.eql(\"\")});\r",
+              "\r",
+              "//Assertion for the token is a string\r",
+              "pm.test(\"Varify the token is a string\", function () {pm.expect(responseBody.token).to.be.a(\"string\")});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"username\" : \"admin\",\r\n    \"password\" : \"password123\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/auth",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "auth"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "UpdateBooking",
+      "event": [
+        {
+          "listen": "prerequest",
+          "script": {
+            "exec": [
+              "// For genarete first name\r",
+              "var firstName = pm.variables.replaceIn(\"{{$randomFirstName}}\") ;\r",
+              "console.log(firstName)\r",
+              "pm.environment.set(\"fName\", firstName);\r",
+              "\r",
+              "\r",
+              "//For genarete lastName\r",
+              "var lastName = pm.variables.replaceIn(\"{{$randomLastName}}\") ;\r",
+              "console.log(firstName)\r",
+              "pm.environment.set(\"lName\", lastName);\r",
+              "\r",
+              "\r",
+              "//For genarete total price\r",
+              "const totalPrice = Math.floor(Math.random() * (999 - 100 + 1)) + 100;\r",
+              "console.log('Total Price:', totalPrice);\r",
+              "pm.environment.set(\"totalPrice\", totalPrice);\r",
+              "\r",
+              "\r",
+              "//For generete depositepaid \r",
+              "const depositPaid = Math.random() < 0.5; // 50% chance true, 50% chance false\r",
+              "console.log('Deposit Paid:', depositPaid);\r",
+              "pm.environment.set(\"depositPaid\", depositPaid);\r",
+              "\r",
+              "\r",
+              "// For genarete checkin data\r",
+              "const moment = require('moment');\r",
+              "const checkinData = moment().format('YYYY-MM-DD');\r",
+              "console.log(checkinData);\r",
+              "pm.environment.set(\"checkin\", checkinData);\r",
+              "\r",
+              "\r",
+              "\r",
+              "//For genarete checkout date\r",
+              "const checkoutData = moment().add(1, 'days').format('YYYY-MM-DD');\r",
+              "console.log('Check-out Date:', checkoutData);\r",
+              "pm.environment.set(\"checkout\", checkoutData);\r",
+              "\r",
+              "\r",
+              "//For generate additional needs\r",
+              "const additionalNeedsList = [\r",
+              "    \"Breakfast\",\r",
+              "    \"Lunch\", \r",
+              "    \"Dinner\",\r",
+              "    \"No Need\",\r",
+              "    \"Breakfast & Lunch\",\r",
+              "    \"Breakfast & Dinner\",\r",
+              "    \"All Meals (Breakfast, Lunch & Dinner)\",\r",
+              "    \"Pillow\",\r",
+              "    \"Extra Pillow\",\r",
+              "    \"Pillow & Blanket\"\r",
+              "];\r",
+              "\r",
+              "const additionalNeeds = additionalNeedsList[Math.floor(Math.random() * additionalNeedsList.length)];\r",
+              "console.log('Additional Needs:', additionalNeeds);\r",
+              "pm.environment.set(\"additionalNeeds\", additionalNeeds);"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        },
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "\r",
+              "//Assertion for the statas code\r",
+              "    pm.test(\"Varify the Status code is 200\", function () {pm.expect(pm.response.code).to.eql(200)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the response time \r",
+              "pm.test(\"Varify the response time is less than 200000ms\", function () {pm.expect(pm.response.responseTime).to.be.below(200000)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the response file size \r",
+              "pm.test(\"Varify the response file size is less than 1000000 bytes\", function () {pm.expect(pm.response.responseSize).to.be.below(1000000)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the json data formet\r",
+              "pm.test(\"Varify the response is in JSON format\", function () {pm.response.to.be.json});\r",
+              "\r",
+              "\r",
+              "//Assertion for the first name \r",
+              "var responseBody = pm.response.json();\r",
+              "pm.test(\"Varify the first name is correct\", function () {pm.expect(pm.environment.get(\"fName\")).to.eql(responseBody.firstname)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the last name \r",
+              "pm.test(\"Varify the last name is correct\", function () {pm.expect(pm.environment.get(\"lName\")).to.eql(responseBody.lastname)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the total price \r",
+              "pm.test(\"Varify the total price is correct\", function () {pm.expect(pm.environment.get(\"totalPrice\")).to.eql(responseBody.totalprice)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the checkin date \r",
+              "pm.test(\"Varify the checkin date is correct\", function () {pm.expect(pm.environment.get(\"checkin\")).to.eql(responseBody.bookingdates.checkin)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the checkout date \r",
+              "pm.test(\"Varify the checkout date is correct\", function () {pm.expect(pm.environment.get(\"checkout\")).to.eql(responseBody.bookingdates.checkout)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the deposit paid status \r",
+              "pm.test(\"Varify the deposit paid status is correct\", function () {pm.expect(pm.environment.get(\"depositPaid\")).to.eql(responseBody.depositpaid)});\r",
+              "\r",
+              "\r",
+              "//Assertion for the additional needs \r",
+              "pm.test(\"Varify the additional needs is correct\", function () {pm.expect(pm.environment.get(\"additionalNeeds\")).to.eql(responseBody.additionalneeds)});\r",
+              ""
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Accept",
+            "value": "application/json",
+            "type": "text"
+          },
+          {
+            "key": "Cookie",
+            "value": "token={{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Basic",
+            "type": "text"
+          },
+          {
+            "key": "",
+            "value": "",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"firstname\" : \"{{fName}}\",\r\n    \"lastname\" : \"{{lName}}\",\r\n    \"totalprice\" : {{totalPrice}},\r\n    \"depositpaid\" : {{depositPaid}},\r\n    \"bookingdates\" : {\r\n        \"checkin\" : \"{{checkin}}\",\r\n        \"checkout\" : \"{{checkout}}\"\r\n    },\r\n    \"additionalneeds\" : \"{{additionalNeeds}}\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{base_url}}/booking/{{id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "booking",
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "DeleteBooking",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "//Assertion for the statas code\r",
+              "    pm.test(\"Varify the Status code is 201\", function () {pm.expect(pm.response.code).to.eql(201)});\r",
+              "//Assertion for the response time \r",
+              "pm.test(\"Varify the response time is less than 200000ms\", function () {pm.expect(pm.response.responseTime).to.be.below(200000)});\r",
+              "//Assertion for the response file size \r",
+              "pm.test(\"Varify the response file size is less than 1000000 bytes\", function () {pm.expect(pm.response.responseSize).to.be.below(1000000)});\r",
+              "//Assertion for the data delete or not \r",
+              "pm.test(\"Varify the  data delete or not\", function () {pm.expect(pm.response.text()).to.eql(\"Created\")});"
+            ],
+            "type": "text/javascript",
+            "packages": {},
+            "requests": {}
+          }
+        }
+      ],
+      "request": {
+        "method": "DELETE",
+        "header": [
+          {
+            "key": "Cookie",
+            "value": "token={{token}}",
+            "type": "text"
+          },
+          {
+            "key": "Authorization",
+            "value": "Basic",
+            "type": "text"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/booking/{{id}}",
+          "host": [
+            "{{base_url}}"
+          ],
+          "path": [
+            "booking",
+            "{{id}}"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

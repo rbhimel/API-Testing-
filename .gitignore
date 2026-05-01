@@ -1,0 +1,10 @@
+# Temporary fix scripts (not part of project)
+fix_collection.py
+fix2.js
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Node modules (if any)
+node_modules/

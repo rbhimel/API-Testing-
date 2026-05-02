@@ -242,8 +242,8 @@ These variables are managed dynamically during the test run:
 
 ## 👤 Author
 
-**Robiul Hossain**  
-🔗 [GitHub](https://github.com/rbhimel)
+**Robiur Himel**  
+🔗 [GitHub](https://github.com/rbhimel) | 🔗 [LinkedIn](https://www.linkedin.com/in/robiur-bahar-himel/)
 
 ---
 
